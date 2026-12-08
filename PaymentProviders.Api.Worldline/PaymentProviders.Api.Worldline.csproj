@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <LangVersion>latestmajor</LangVersion>
+        <Title>.Net Client for Worldline Payment Provider</Title>
+        <Description>.NET client for the Worldline Direct API (also serves Ingenico Connect merchants)</Description>
+        <Authors>Roman Lytvyn</Authors>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
+        <Copyright>Roman Lytvyn @ 2026</Copyright>
+        <PackageProjectUrl>https://git.lytvyn.org/payments/api/worldline</PackageProjectUrl>
+        <RepositoryUrl>https://git.lytvyn.org/payments/api/worldline</RepositoryUrl>
+        <RepositoryType>GitLab</RepositoryType>
+        <PackageTags>worldline;ingenico;payments;hosted-checkout;tokens</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <PackageIcon>worldline.png</PackageIcon>
+        <TargetFrameworks>netstandard2.0;net10.0</TargetFrameworks>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <!-- Members without a text in the official Worldline API description stay undocumented -->
+        <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+        <PackageReference Include="Refit" Version="8.0.0" />
+        <PackageReference Include="Refit.Newtonsoft.Json" Version="8.0.0" />
+        <PackageReference Include="PaymentProviders.Api.Core" Version="1.0.3" />
+    </ItemGroup>
+    <ItemGroup>
+        <InternalsVisibleTo Include="PaymentProviders.Api.Worldline.UnitTests" />
+        <None Include="..\README.md" Pack="true" PackagePath="\" />
+        <None Include="worldline.png" Pack="true" PackagePath="\" />
+    </ItemGroup>
+</Project>

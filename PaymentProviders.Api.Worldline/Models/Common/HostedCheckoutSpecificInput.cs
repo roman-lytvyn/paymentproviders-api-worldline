@@ -1,0 +1,58 @@
+using Newtonsoft.Json;
+
+namespace PaymentProviders.Api.Worldline.Models;
+
+public class HostedCheckoutSpecificInput
+{
+    /// <summary>The maximum number of times a customer can try to pay before the payment is definitely declined. The value must be between 1 and 10. By default, the value is set to 10 attempts.</summary>
+    [JsonProperty("allowedNumberOfPaymentAttempts")]
+    public long? AllowedNumberOfPaymentAttempts { get; set; }
+
+    /// <summary>true - If the customer cancels the order or if the order validity period expires, any payments in a final status related to that order will automatically be subject to a refund attempt to the customer. false - Default - If the customer cancels the order or if the order's validity period expires, payments in a final status related to this order won't automatically be subject to a refund attempt to the customer.</summary>
+    [JsonProperty("autoRefundSplitPayments")]
+    public bool? AutoRefundSplitPayments { get; set; }
+
+    /// <summary>Object containing card payment specific data for hosted checkout</summary>
+    [JsonProperty("cardPaymentMethodSpecificInput")]
+    public CardPaymentMethodSpecificInputForHostedCheckout? CardPaymentMethodSpecificInput { get; set; }
+
+    /// <summary>true - A new unscheduled credentials on file series will be started. You will be able to use the paymentID of this transaction to initiate subsequent merchant initiated transactions. In the EU, the current transaction should be authenticated. false - Default. No new card on file series created.</summary>
+    [JsonProperty("isNewUnscheduledCardOnFileSeries")]
+    public bool? IsNewUnscheduledCardOnFileSeries { get; set; }
+
+    /// <summary>true - Only payment products that support recurring payments will be shown. Any transactions created will also be tagged as being a first of a recurring sequence. false - Only payment products that support one-off payments will be shown. The default value for this property is false.</summary>
+    [JsonProperty("isRecurring")]
+    public bool? IsRecurring { get; set; }
+
+    /// <summary>Locale used in the GUI towards the consumer.</summary>
+    [JsonProperty("locale")]
+    public string? Locale { get; set; }
+
+    /// <summary>Contains the payment product ids and payment product groups that will be used for manipulating the payment products available for the payment to the customer.</summary>
+    [JsonProperty("paymentProductFilters")]
+    public PaymentProductFiltersHostedCheckout? PaymentProductFilters { get; set; }
+
+    /// <summary>The URL that the customer is redirected to after the payment flow has finished. You can add any number of key value pairs in the query string that, for instance help you to identify the customer when they return to your site. Please note that we will also append some additional key value pairs that will also help you with this identification process. Note: The provided URL should be absolute and contain the protocol to use, e.g. http:// or https://. For use on mobile devices a custom protocol can be used in the form of protocol://. This protocol must be registered on the device first. URLs without a protocol will be rejected. The RETURNMAC parameter is a random string that allows to authenticate calls to the returnUrl. Here is an example with result is that user is redirected to https://www.google.com/?RETURNMAC=37159fa4-773e-4ea7-a067-83b681107c62&amp;amp;hostedCheckoutId=4501638561</summary>
+    [JsonProperty("returnUrl")]
+    public string? ReturnUrl { get; set; }
+
+    /// <summary>The number of minutes after which the session will expire. By default, the value is set to 180 minutes.</summary>
+    [JsonProperty("sessionTimeout")]
+    public long? SessionTimeout { get; set; }
+
+    /// <summary>true - Default - Hosted Checkout will show a result page to the customer when applicable. false - Hosted Checkout will redirect the customer back to the provided returnUrl when this is possible.</summary>
+    [JsonProperty("showResultPage")]
+    public bool? ShowResultPage { get; set; }
+
+    /// <summary>Contains the payment product IDs and payment product groups that will be used to manage the payment products available for the following payments in a split payment. Note that this filter is applied after the paymentProductFilter has been applied. It cannot be used to enable split payments with payment products that were not already allowed by paymentProductFilter.</summary>
+    [JsonProperty("splitPaymentProductFilters")]
+    public SplitPaymentProductFiltersHostedCheckout? SplitPaymentProductFilters { get; set; }
+
+    /// <summary>String containing comma separated tokens (no spaces) associated with the customer of this hosted session. Valid tokens will be used to present the customer the option to re-use previously used payment details. This means the customer for instance does not have to re-enter their card details again, which a big plus when the customer is using their mobile phone to complete the operation.</summary>
+    [JsonProperty("tokens")]
+    public string? Tokens { get; set; }
+
+    /// <summary>You can force the use of a custom template by specifying it in the variant field. This allows you to test out the effect of certain changes to your payment pages in a controlled manner. Please note that you need to specify the filename of the template or customization.</summary>
+    [JsonProperty("variant")]
+    public string? Variant { get; set; }
+}

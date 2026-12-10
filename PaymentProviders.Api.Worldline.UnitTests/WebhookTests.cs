@@ -1,5 +1,6 @@
 using System.Security.Cryptography;
 using System.Text;
+using PaymentProviders.Api.Worldline.Models;
 using PaymentProviders.Api.Worldline.Webhooks;
 
 namespace PaymentProviders.Api.Worldline.UnitTests;
@@ -41,5 +42,42 @@ public class WebhookTests
 	{
 		Assert.Throws<ArgumentException>(() => new WorldlineWebhookVerifier(new Dictionary<string, string> { ["k"] = "" }));
 		Assert.Throws<ArgumentException>(() => new WorldlineWebhookVerifier(new Dictionary<string, string>()));
+	}
+
+	[Test]
+	public void ReadsTheObjectOfARefundEvent()
+	{
+		var body = """{"id":"evt-2","created":"2026-01-02T03:04:05.000Z","type":"refund.refunded","refund":{"id":"ref-1","status":"REFUNDED"}}""";
+
+		var webhook = WorldlineWebhookVerifier.Parse(body);
+
+		Assert.That(webhook.Type, Is.EqualTo(WebhookEvents.RefundRefunded));
+		Assert.That(webhook.Created, Is.EqualTo("2026-01-02T03:04:05.000Z"));
+		Assert.That(webhook.Refund!.Status, Is.EqualTo(RefundStatus.Refunded));
+		Assert.That(webhook.Payment, Is.Null);
+	}
+
+	[Test]
+	public void KeepsTheObjectOfAnEventTypeItDoesNotKnow()
+	{
+		var webhook = WorldlineWebhookVerifier.Parse("""{"type":"payment.something_new","payment":{"id":"pay-9","status":"PAID"}}""");
+
+		Assert.That(webhook.Type, Is.EqualTo("payment.something_new"));
+		Assert.That(webhook.Payment!.Status, Is.EqualTo(PaymentStatus.Paid));
+	}
+
+	[Test]
+	public void ReadsAnEventWithoutAType()
+	{
+		var webhook = WorldlineWebhookVerifier.Parse("""{"id":"evt-3","merchantId":12345}""");
+
+		Assert.That(webhook.Type, Is.Null);
+		Assert.That(webhook.MerchantId, Is.EqualTo("12345"));
+	}
+
+	[Test]
+	public void RefusesABodyWithoutAnObject()
+	{
+		Assert.Throws<ArgumentException>(() => WorldlineWebhookVerifier.Parse("null"));
 	}
 }

@@ -1,6 +1,7 @@
 # Worldline Direct API client for .NET
 
 [![pipeline status](https://img.shields.io/gitlab/pipeline-status/payments%2Fapi%2Fworldline?gitlab_url=https%3A%2F%2Fgit.lytvyn.org&branch=main)](https://git.lytvyn.org/payments/api/worldline/-/pipelines)
+[![endpoints](https://img.shields.io/endpoint?url=https%3A%2F%2Fgit.lytvyn.org%2Fapi%2Fv4%2Fprojects%2Fpayments%252Fapi%252Fworldline%2Fjobs%2Fartifacts%2Fmain%2Fraw%2FTestResults%2Fendpoints.json%3Fjob%3Dintegration-tests)](https://git.lytvyn.org/payments/api/worldline/-/jobs/artifacts/main/raw/TestResults/endpoints.txt?job=integration-tests)
 [![NuGet version](https://img.shields.io/nuget/v/PaymentProviders.Api.Worldline)](https://www.nuget.org/packages/PaymentProviders.Api.Worldline)
 [![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://git.lytvyn.org/payments/api/worldline/-/blob/main/LICENSE)
 
@@ -44,6 +45,30 @@ if (verifier.Verify(request.Headers["X-GCS-KeyId"], request.Headers["X-GCS-Signa
     Console.WriteLine($"{webhook.Type}: {webhook.Payment?.Id}");
 }
 ```
+
+## Running the tests
+
+The unit tests need no Worldline account:
+
+```
+dotnet test PaymentProviders.Api.Worldline.UnitTests
+```
+
+The integration tests call the Worldline pre-production platform. Provide the API key ID, the secret API key and the merchant
+ID of a sandbox account through the WORLDLINE_API_KEY_ID, WORLDLINE_SECRET_API_KEY and WORLDLINE_MERCHANT_ID environment
+variables (or a JSON file with apiKeyId, secretApiKey and merchantId members, named by WORLDLINE_KEY_FILE) and run:
+
+```
+dotnet test PaymentProviders.Api.Worldline.IntegrationTests
+```
+
+Without a key these tests are skipped. The webhook test additionally needs WEBHOOK_INBOX_URL and WEBHOOK_INBOX_TOKEN: it asks
+Worldline to send a test webhook to a public inbox and waits for the real delivery. When WORLDLINE_WEBHOOK_KEY_ID and
+WORLDLINE_WEBHOOK_SECRET are set, the signature of the delivery is checked as well.
+
+Every endpoint of the client is called, or listed with the reason in SandboxLimits.cs; the run writes
+`endpoints.txt`, which feeds the endpoints badge above. Webhook event types that a test cannot trigger are listed with their
+reason in WebhookLimits.cs.
 
 ## License
 

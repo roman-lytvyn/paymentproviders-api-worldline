@@ -4,6 +4,7 @@ using PaymentProviders.Api.Worldline.Models;
 namespace PaymentProviders.Api.Worldline.Webhooks;
 
 /// <summary>A webhook sent by Worldline. Exactly one of the objects is set, the one named by <see cref="Type"/>.</summary>
+[JsonConverter(typeof(WorldlineWebhookEventConverter))]
 public class WorldlineWebhookEvent
 {
 	[JsonProperty("apiVersion")]
@@ -18,7 +19,7 @@ public class WorldlineWebhookEvent
 	[JsonProperty("merchantId")]
 	public string? MerchantId { get; set; }
 
-	/// <summary>Kind of the event, for example <c>payment.paid</c>.</summary>
+	/// <summary>Kind of the event, one of <see cref="WebhookEvents"/>.</summary>
 	[JsonProperty("type")]
 	public string? Type { get; set; }
 

@@ -21,7 +21,11 @@ dotnet add package PaymentProviders.Api.Worldline
 
 ## Quick start
 
-Create an API key in the Worldline Merchant Portal under *Developer → Payment API*.
+1. Sign in to the Worldline Merchant Portal, the test portal for tests.
+2. Open Developer > Payment API, create an API key and copy the key id and the secret API key. The merchant id (PSPID)
+   is shown in the portal header. See
+   [Authentication](https://docs.direct.worldline-solutions.com/en/integration/api-developer-guide/authentication).
+3. Create the client:
 
 ```csharp
 var worldline = WorldlineApiClient.Create(apiKeyId, secretApiKey, merchantId);

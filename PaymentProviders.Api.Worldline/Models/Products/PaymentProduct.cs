@@ -1,0 +1,63 @@
+using System.Collections.Generic;
+using Newtonsoft.Json;
+
+namespace PaymentProviders.Api.Worldline.Models;
+
+public class PaymentProduct
+{
+    /// <summary>List of tokens for that payment product</summary>
+    [JsonProperty("accountsOnFile")]
+    public List<AccountOnFile>? AccountsOnFile { get; set; }
+
+    /// <summary>True when 3DS authentication is supported or required for the product</summary>
+    [JsonProperty("allowsAuthentication")]
+    public bool? AllowsAuthentication { get; set; }
+
+    /// <summary>Indicates if the product supports recurring payments true - This payment product supports recurring payments false - This payment product does not support recurring transactions and can only be used for one-off payments</summary>
+    [JsonProperty("allowsRecurring")]
+    public bool? AllowsRecurring { get; set; }
+
+    /// <summary>Indicates if the payment details can be tokenized for future re-use true - Payment details from payments done with this payment product can be tokenized for future re-use false - Payment details from payments done with this payment product can not be tokenized</summary>
+    [JsonProperty("allowsTokenization")]
+    public bool? AllowsTokenization { get; set; }
+
+    /// <summary>Deprecated: field is replaced by displayHintsList</summary>
+    [JsonProperty("displayHints")]
+    public PaymentProductDisplayHints? DisplayHints { get; set; }
+
+    /// <summary>List of display hints</summary>
+    [JsonProperty("displayHintsList")]
+    public List<PaymentProductDisplayHints>? DisplayHintsList { get; set; }
+
+    /// <summary>Object containing all the fields and their details that are associated with this payment product. If you are not interested in the data on the fields you should have us filter them our (using filter=fields in the query-string)</summary>
+    [JsonProperty("fields")]
+    public List<PaymentProductField>? Fields { get; set; }
+
+    /// <summary>The ID of the payment product in our system</summary>
+    [JsonProperty("id")]
+    public long? Id { get; set; }
+
+    /// <summary>Payment method identifier used by the our payment engine.</summary>
+    [JsonProperty("paymentMethod")]
+    public string? PaymentMethod { get; set; }
+
+    /// <summary>Apple Pay (payment product 302) specific details.</summary>
+    [JsonProperty("paymentProduct302SpecificData")]
+    public PaymentProduct302SpecificData? PaymentProduct302SpecificData { get; set; }
+
+    /// <summary>Google Pay (payment product 320) specific details.</summary>
+    [JsonProperty("paymentProduct320SpecificData")]
+    public PaymentProduct320SpecificData? PaymentProduct320SpecificData { get; set; }
+
+    /// <summary>Click to Pay (payment product 5002) specific details.</summary>
+    [JsonProperty("paymentProduct5002SpecificData")]
+    public PaymentProduct5002SpecificData? PaymentProduct5002SpecificData { get; set; }
+
+    /// <summary>The payment product group that has this payment product, if there is any. Not populated otherwise. Currently only one payment product group is supported: cards</summary>
+    [JsonProperty("paymentProductGroup")]
+    public string? PaymentProductGroup { get; set; }
+
+    /// <summary>Indicates whether the payment product requires redirection to a third party to complete the payment. You can use this to filter out products that require a redirect if you do not want to support that. true - Redirection is required false - No redirection is required</summary>
+    [JsonProperty("usesRedirectionTo3rdParty")]
+    public bool? UsesRedirectionTo3rdParty { get; set; }
+}

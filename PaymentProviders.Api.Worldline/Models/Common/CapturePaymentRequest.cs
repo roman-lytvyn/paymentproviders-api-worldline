@@ -1,0 +1,31 @@
+using System.Collections.Generic;
+using Newtonsoft.Json;
+
+namespace PaymentProviders.Api.Worldline.Models;
+
+public class CapturePaymentRequest
+{
+    /// <summary>Here you can specify the amount that you want to capture (specified in cents, where single digit currencies are presumed to have 2 digits). The amount can be lower than the amount that was authorized, but not higher. If left empty, the full amount will be captured and the request will be final. If the full amount is captured, the request will also be final.</summary>
+    [JsonProperty("amount")]
+    public long? Amount { get; set; }
+
+    /// <summary>This property indicates whether this will be the final operation. The default value for this property is false.</summary>
+    [JsonProperty("isFinal")]
+    public bool? IsFinal { get; set; }
+
+    /// <summary>List of lineItemIds and quantities for capture/refund/cancellation.</summary>
+    [JsonProperty("lineItemDetails")]
+    public List<LineItemDetail>? LineItemDetails { get; set; }
+
+    /// <summary>Object that holds all reference properties that are linked to this transaction</summary>
+    [JsonProperty("operationReferences")]
+    public OperationPaymentReferences? OperationReferences { get; set; }
+
+    /// <summary>Object that holds all reference properties that are linked to this transaction. Deprecated for capture/refund : Use operationReferences instead.</summary>
+    [JsonProperty("references")]
+    public PaymentReferences? References { get; set; }
+
+    /// <summary>Object containing the details of the shipping of the order</summary>
+    [JsonProperty("shipping")]
+    public ShippingDetail? Shipping { get; set; }
+}

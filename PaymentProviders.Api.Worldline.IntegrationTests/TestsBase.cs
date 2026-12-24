@@ -52,7 +52,7 @@ public abstract class TestsBase
 	/// <summary>An order of a few euros with a reference no earlier run has used.</summary>
 	protected static Order NewOrder() => new()
 	{
-		AmountOfMoney = new AmountOfMoney { Amount = 1000, CurrencyCode = "EUR" },
+		AmountOfMoney = new AmountOfMoney { Amount = 1000, CurrencyCode = WorldlineCurrencies.Eur },
 		References = new OrderReferences { MerchantReference = Unique("order") }
 	};
 
@@ -61,7 +61,7 @@ public abstract class TestsBase
 		Ok(await Api.HostedCheckout.CreateAsync(new CreateHostedCheckoutRequest
 		{
 			Order = NewOrder(),
-			HostedCheckoutSpecificInput = new HostedCheckoutSpecificInput { ReturnUrl = "https://example.com/return", Locale = "en_GB" }
+			HostedCheckoutSpecificInput = new HostedCheckoutSpecificInput { ReturnUrl = "https://example.com/return", Locale = WorldlineLocales.EnGb }
 		}));
 
 	/// <summary>Creates a pre-authorized card payment with a test card and returns it.</summary>

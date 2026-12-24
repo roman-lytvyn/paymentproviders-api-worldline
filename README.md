@@ -8,7 +8,7 @@
 A typed client for the [Worldline Direct API](https://docs.direct.worldline-solutions.com) (the former Ingenico
 Connect platform): payments, refunds, hosted checkouts, payment links, tokens, payouts and webhooks.
 
-- **Grouped by resource.** `client.Payments`, `client.Refunds`, `client.Hostedcheckouts`, each behind its own interface.
+- **Grouped by resource.** `client.Payments`, `client.Refunds`, `client.HostedCheckout`, each behind its own interface.
 - **Requests are signed for you.** The `GCS v1HMAC` authorization header is added to every call.
 - **No exceptions for API errors.** Every call returns a response that holds either the result or Worldline's errors.
 - **Runs almost anywhere.** Targets `netstandard2.0` and `net10.0`.
@@ -37,6 +37,8 @@ if (payment.IsSuccess)
 ```
 
 The client uses the sandbox by default. Pass `WorldlineEnvironment.Live` as the last argument for real payments.
+
+Fixed values come as constants: `WorldlineCurrencies.Eur`, `WorldlineCountries.Nl`, `WorldlineLocales.EnGb`, `PaymentStatus.Captured`, `HostedCheckoutStatus.InProgress` and more, all in `PaymentProviders.Api.Worldline.Models`.
 
 ## Webhooks
 

@@ -12,13 +12,13 @@ public class ResourceTests : TestsBase
 	[Test]
 	public async Task Products_CanBeListedAndRead()
 	{
-		var options = new ProductsGetPaymentProductsOptions { CountryCode = "NL", CurrencyCode = "EUR" };
+		var options = new ProductsGetPaymentProductsOptions { CountryCode = WorldlineCountries.Nl, CurrencyCode = WorldlineCurrencies.Eur };
 		var products = Ok(await Api.Products.GetPaymentProductsAsync(options));
 		Assert.That(products.PaymentProducts, Is.Not.Empty);
 
 		var id = products.PaymentProducts![0].Id!.Value.ToString();
-		Ok(await Api.Products.GetPaymentProductAsync(id, new ProductsGetPaymentProductOptions { CountryCode = "NL", CurrencyCode = "EUR" }));
-		Ok(await Api.ProductGroups.GetProductGroupsAsync(new ProductGroupsGetProductGroupsOptions { CountryCode = "NL", CurrencyCode = "EUR" }));
+		Ok(await Api.Products.GetPaymentProductAsync(id, new ProductsGetPaymentProductOptions { CountryCode = WorldlineCountries.Nl, CurrencyCode = WorldlineCurrencies.Eur }));
+		Ok(await Api.ProductGroups.GetProductGroupsAsync(new ProductGroupsGetProductGroupsOptions { CountryCode = WorldlineCountries.Nl, CurrencyCode = WorldlineCurrencies.Eur }));
 	}
 
 	[Test]
@@ -43,7 +43,7 @@ public class ResourceTests : TestsBase
 		var created = Ok(await Api.PaymentLinks.CreateAsync(new CreatePaymentLinkRequest
 		{
 			Order = NewOrder(),
-			PaymentLinkSpecificInput = new PaymentLinkSpecificInput { Description = "Test link", RecipientName = "Jane Doe" }
+			PaymentLinkSpecificInput = new PaymentLinkSpecificInput { Description = "Test link", RecipientName = "Jane Doe", ExpirationDate = DateTime.UtcNow.AddDays(1).ToString("yyyy-MM-dd'T'HH:mm:ss'Z'") }
 		}));
 		Assert.That(created.PaymentLinkId, Is.Not.Empty);
 
@@ -56,7 +56,7 @@ public class ResourceTests : TestsBase
 	[Test]
 	public async Task HostedTokenization_CanBeCreatedAndRead()
 	{
-		var created = Ok(await Api.HostedTokenization.CreateAsync(new CreateHostedTokenizationRequest { Locale = "en_GB" }));
+		var created = Ok(await Api.HostedTokenization.CreateAsync(new CreateHostedTokenizationRequest { Locale = WorldlineLocales.EnGb }));
 		Assert.That(created.HostedTokenizationId, Is.Not.Empty);
 
 		Ok(await Api.HostedTokenization.GetAsync(created.HostedTokenizationId!));
@@ -65,7 +65,7 @@ public class ResourceTests : TestsBase
 	[Test]
 	public async Task HostedFieldsSession_CanBeCreatedAndRead()
 	{
-		var created = Ok(await Api.HostedFields.CreateAsync(new CreateHostedFieldsSessionRequest { Locale = "en_GB" }));
+		var created = Ok(await Api.HostedFields.CreateAsync(new CreateHostedFieldsSessionRequest { Locale = WorldlineLocales.EnGb }));
 		Assert.That(created.HostedFieldsSessionId, Is.Not.Empty);
 
 		Ok(await Api.HostedFields.GetAsync(created.HostedFieldsSessionId!));
@@ -74,7 +74,7 @@ public class ResourceTests : TestsBase
 	[Test]
 	public async Task CardNumber_CanBeLookedUp()
 	{
-		var details = Ok(await Api.Services.GetIINDetailsAsync(new GetIINDetailsRequest { Bin = "456735" }));
+		var details = Ok(await Api.Services.GetIINDetailsAsync(new GetIINDetailsRequest { Bin = "424242" }));
 		Assert.That(details.PaymentProductId, Is.Not.Null);
 	}
 
@@ -103,7 +103,8 @@ public class ResourceTests : TestsBase
 	[Test]
 	public async Task Webhook_CredentialsAreChecked()
 	{
-		Refused(await Api.Webhooks.ValidateWebhookCredentialsAsync(new ValidateCredentialsRequest { Key = "unknown", Secret = "unknown" }));
+		var unknown = Ok(await Api.Webhooks.ValidateWebhookCredentialsAsync(new ValidateCredentialsRequest { Key = "unknown", Secret = "unknown" }));
+		Assert.That(unknown.Result, Is.EqualTo("Invalid"));
 	}
 
 	[Test]
